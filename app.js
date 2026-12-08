@@ -1,15 +1,15 @@
-const API = 'https://rickandmortyapi.com/api';
-const grid = document.querySelector('#character-grid');
-const statusMessage = document.querySelector('#status-message');
-const statusText = statusMessage.querySelector('span:last-child');
-const form = document.querySelector('#search-form');
-const searchInput = document.querySelector('#search-input');
-const statusFilter = document.querySelector('#status-filter');
-const loadMoreButton = document.querySelector('#load-more');
-const resultCount = document.querySelector('#result-count');
-const resultSummary = document.querySelector('#result-summary');
-const dialog = document.querySelector('#character-dialog');
-const dialogContent = document.querySelector('#dialog-content');
+const API = "https://rickandmortyapi.com/api";
+const grid = document.querySelector("#character-grid");
+const statusMessage = document.querySelector("#status-message");
+const statusText = statusMessage.querySelector("span:last-child");
+const form = document.querySelector("#search-form");
+const searchInput = document.querySelector("#search-input");
+const statusFilter = document.querySelector("#status-filter");
+const loadMoreButton = document.querySelector("#load-more");
+const resultCount = document.querySelector("#result-count");
+const resultSummary = document.querySelector("#result-summary");
+const dialog = document.querySelector("#character-dialog");
+const dialogContent = document.querySelector("#dialog-content");
 
 let nextPageUrl = null;
 let currentController = null;
@@ -17,12 +17,12 @@ let currentController = null;
 function setLoading(message) {
   statusText.textContent = message;
   statusMessage.hidden = false;
-  grid.setAttribute('aria-busy', 'true');
+  grid.setAttribute("aria-busy", "true");
 }
 
 function finishLoading() {
   statusMessage.hidden = true;
-  grid.setAttribute('aria-busy', 'false');
+  grid.setAttribute("aria-busy", "false");
 }
 
 function statusClass(status) {
@@ -30,11 +30,11 @@ function statusClass(status) {
 }
 
 function createCharacterCard(character) {
-  const card = document.createElement('article');
-  card.className = 'character-card';
+  const card = document.createElement("article");
+  card.className = "character-card";
   card.tabIndex = 0;
-  card.setAttribute('role', 'button');
-  card.setAttribute('aria-label', `View ${character.name}`);
+  card.setAttribute("role", "button");
+  card.setAttribute("aria-label", `View ${character.name}`);
   card.innerHTML = `
     <div class="card-image-wrap">
       <img class="card-image" src="${character.image}" alt="${character.name}" loading="lazy">
@@ -42,12 +42,12 @@ function createCharacterCard(character) {
     </div>
     <div class="card-body">
       <h3 class="card-name">${escapeHTML(character.name)}</h3>
-      <p class="card-species">${escapeHTML(character.species)}${character.type ? ` · ${escapeHTML(character.type)}` : ''}</p>
+      <p class="card-species">${escapeHTML(character.species)}${character.type ? ` · ${escapeHTML(character.type)}` : ""}</p>
       <div class="card-meta"><span>${escapeHTML(character.gender)}</span><span>${escapeHTML(character.origin.name)}</span></div>
     </div>`;
-  card.addEventListener('click', () => openCharacter(character));
-  card.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
+  card.addEventListener("click", () => openCharacter(character));
+  card.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       openCharacter(character);
     }
@@ -55,10 +55,18 @@ function createCharacterCard(character) {
   return card;
 }
 
-function escapeHTML(value = '') {
-  return String(value).replace(/[&<>"']/g, (character) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  })[character]);
+function escapeHTML(value = "") {
+  return String(value).replace(
+    /[&<>"']/g,
+    (character) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[character],
+  );
 }
 
 async function loadCharacters(url, { append = false } = {}) {
@@ -67,24 +75,29 @@ async function loadCharacters(url, { append = false } = {}) {
   currentController = controller;
   if (!append) {
     grid.replaceChildren();
-    resultCount.textContent = '';
-    setLoading('Opening a portal…');
-    resultSummary.textContent = 'Waiting for a signal…';
+    resultCount.textContent = "";
+    setLoading("Opening a portal…");
+    resultSummary.textContent = "Waiting for a signal…";
   } else {
     loadMoreButton.disabled = true;
-    loadMoreButton.textContent = 'Loading…';
+    loadMoreButton.textContent = "Loading…";
   }
 
   try {
     const response = await fetch(url, { signal: controller.signal });
     if (!response.ok) {
       if (response.status === 404) {
-        showEmptyState('No characters found', 'Try a different name or status filter.');
+        showEmptyState(
+          "No characters found",
+          "Try a different name or status filter.",
+        );
         nextPageUrl = null;
-        resultSummary.textContent = 'No matching signals.';
+        resultSummary.textContent = "No matching signals.";
         return;
       }
-      throw new Error(`The API returned ${response.status}. Try again in a moment.`);
+      throw new Error(
+        `The API returned ${response.status}. Try again in a moment.`,
+      );
     }
     const data = await response.json();
     if (controller.signal.aborted) return;
@@ -96,14 +109,14 @@ async function loadCharacters(url, { append = false } = {}) {
     resultSummary.textContent = `${data.info.count} matches across the multiverse`;
     loadMoreButton.hidden = !nextPageUrl;
   } catch (error) {
-    if (error.name === 'AbortError') return;
+    if (error.name === "AbortError") return;
     if (!append) showError(error.message);
     else resultSummary.textContent = error.message;
   } finally {
     if (currentController === controller) {
       finishLoading();
       loadMoreButton.disabled = false;
-      loadMoreButton.textContent = 'Load more characters ↓';
+      loadMoreButton.textContent = "Load more characters ↓";
     }
   }
 }
@@ -112,14 +125,16 @@ function showEmptyState(title, message) {
   finishLoading();
   grid.innerHTML = `<div class="empty-state"><strong>${escapeHTML(title)}</strong>${escapeHTML(message)}</div>`;
   loadMoreButton.hidden = true;
-  resultCount.textContent = '0';
+  resultCount.textContent = "0";
 }
 
 function showError(message) {
   finishLoading();
   grid.innerHTML = `<div class="empty-state"><strong>Portal connection failed</strong>${escapeHTML(message)}<br><br><button class="chip" id="retry-button" type="button">Try again</button></div>`;
-  document.querySelector('#retry-button')?.addEventListener('click', searchCharacters);
-  resultSummary.textContent = 'Connection interrupted.';
+  document
+    .querySelector("#retry-button")
+    ?.addEventListener("click", searchCharacters);
+  resultSummary.textContent = "Connection interrupted.";
 }
 
 function searchCharacters(event) {
@@ -127,10 +142,10 @@ function searchCharacters(event) {
   const params = new URLSearchParams();
   const name = searchInput.value.trim();
   const status = statusFilter.value;
-  if (name) params.set('name', name);
-  if (status) params.set('status', status);
+  if (name) params.set("name", name);
+  if (status) params.set("status", status);
   const query = params.toString();
-  loadCharacters(`${API}/character/${query ? `?${query}` : ''}`);
+  loadCharacters(`${API}/character/${query ? `?${query}` : ""}`);
 }
 
 async function openCharacter(character) {
@@ -155,34 +170,45 @@ async function openCharacter(character) {
 }
 
 async function loadEpisodeTitles(urls) {
-  const output = dialogContent.querySelector('.episode-box');
+  const output = dialogContent.querySelector(".episode-box");
   try {
     // Promise.all runs these independent episode requests together.
-    const episodes = await Promise.all(urls.map(async (url) => {
-      const response = await fetch(url);
-      if (!response.ok) throw new Error('Could not load episode titles.');
-      return response.json();
-    }));
+    const episodes = await Promise.all(
+      urls.map(async (url) => {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Could not load episode titles.");
+        return response.json();
+      }),
+    );
     if (!dialog.open || !output) return;
-    const list = episodes.map((episode) => `${escapeHTML(episode.episode)} — ${escapeHTML(episode.name)}`).join('<br>');
-    output.innerHTML = `<h3>EPISODE FILES</h3><div class="episode-list">${list || 'No episode data.'}</div>`;
+    const list = episodes
+      .map(
+        (episode) =>
+          `${escapeHTML(episode.episode)} — ${escapeHTML(episode.name)}`,
+      )
+      .join("<br>");
+    output.innerHTML = `<h3>EPISODE FILES</h3><div class="episode-list">${list || "No episode data."}</div>`;
   } catch {
-    if (dialog.open && output) output.innerHTML = '<h3>EPISODE FILES</h3><p class="episode-list">Episode titles could not load. The character profile is still available.</p>';
+    if (dialog.open && output)
+      output.innerHTML =
+        '<h3>EPISODE FILES</h3><p class="episode-list">Episode titles could not load. The character profile is still available.</p>';
   }
 }
 
 async function surpriseMe() {
-  const button = document.querySelector('#random-button');
+  const button = document.querySelector("#random-button");
   button.disabled = true;
   const oldLabel = button.textContent;
-  button.textContent = 'Finding a portal…';
+  button.textContent = "Finding a portal…";
   try {
     const totalResponse = await fetch(`${API}/character`);
-    if (!totalResponse.ok) throw new Error('Could not find a character right now.');
+    if (!totalResponse.ok)
+      throw new Error("Could not find a character right now.");
     const { info } = await totalResponse.json();
     const randomId = Math.floor(Math.random() * info.count) + 1;
     const characterResponse = await fetch(`${API}/character/${randomId}`);
-    if (!characterResponse.ok) throw new Error('Could not find a character right now.');
+    if (!characterResponse.ok)
+      throw new Error("Could not find a character right now.");
     const character = await characterResponse.json();
     await openCharacter(character);
   } catch (error) {
@@ -193,19 +219,21 @@ async function surpriseMe() {
   }
 }
 
-form.addEventListener('submit', searchCharacters);
-loadMoreButton.addEventListener('click', () => {
+form.addEventListener("submit", searchCharacters);
+loadMoreButton.addEventListener("click", () => {
   if (nextPageUrl) loadCharacters(nextPageUrl, { append: true });
 });
-document.querySelectorAll('.chip[data-query]').forEach((button) => {
-  button.addEventListener('click', () => {
+document.querySelectorAll(".chip[data-query]").forEach((button) => {
+  button.addEventListener("click", () => {
     searchInput.value = button.dataset.query;
     searchCharacters();
   });
 });
-document.querySelector('#random-button').addEventListener('click', surpriseMe);
-document.querySelector('#close-dialog').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', (event) => {
+document.querySelector("#random-button").addEventListener("click", surpriseMe);
+document
+  .querySelector("#close-dialog")
+  .addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
 
