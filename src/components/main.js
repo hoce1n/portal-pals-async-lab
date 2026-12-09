@@ -1,14 +1,12 @@
 export function renderMain() {
-    const tail = document.createElement("div").innerHTML = `
-    <div class=""></div>
-    `
     const shell = document.createElement("main")
-    shell.className = "max-w-285 mx-auto py-15 px-7"
+    shell.className = "max-w-285 mx-auto pt-15 max-sm:pt-8.5 max-md:pt-10.75 px-7 max-sm:px-3.5 max-md:px-5 max-md:pb-5.5 max-sm:pb-5 pb-6.5"
 
     const hero = document.createElement('section')
-    hero.className = "relative flex justify-between items-start min-h-63.5 overflow-hidden"
+    hero.className = "relative flex justify-between items-start min-h-63.5 max-sm:h-56 max-md:h-61.25 overflow-hidden"
     hero.setAttribute("aria-lebelledby", "page-title")
     const heroCopy = document.createElement("div")
+    heroCopy.className = "max-md:relative max-md:z-1"
 
     const eyebrow = document.createElement('p')
     eyebrow.className = "mb-3.5 mono-label text-muted-foreground"
@@ -18,16 +16,16 @@ export function renderMain() {
     eyebrow.append(liveDot, eyebrowText)
 
     const pageTitle = document.createElement("h1")
-    pageTitle.className = "tracking-[-0.075em] text-[clamp(3rem,7vw,5.1rem)] font-semibold leading-[0.92]"
+    pageTitle.className = "tracking-[-0.075em] text-[clamp(3rem,7vw,5.1rem)] max-sm:text-[3.65rem] font-semibold leading-[0.92]"
     const pageTitleText = `Find your kind <br /> of <span class="text-primary">weird.</span>`
     pageTitle.innerHTML = pageTitleText
 
     const intro = document.createElement('p')
-    intro.className = "text-muted-foreground max-w-92.5 mt-5 text-[0.97rem] leading-[1.55]"
+    intro.className = "text-muted-foreground max-w-92.5 max-sm:max-w-68.75 max-md:max-w-75 mt-5 text-[0.97rem] max-sm:text-[0.87rem] leading-[1.55]"
     intro.textContent = 'Search the multiverse. Every result is a chance to practice asynchronous JavaScript.'
 
     const portalArt = document.createElement('div')
-    portalArt.className = "w-79 h-75 grid absolute -top-12 right-[9%] place-items-center"
+    portalArt.className = "w-79 h-75 grid absolute -top-12 max-sm:-top-10 max-md:-top-7 max-sm:-right-29.75 max-md:-right-17.5 max-md:opacity-63 right-[9%] place-items-center max-md:scale-[0.8] max-sm:scale-[0.73]"
     portalArt.setAttribute("aria-hidden", true)
 
     const portalRing = document.createElement('div')
