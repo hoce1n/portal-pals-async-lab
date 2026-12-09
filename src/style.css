@@ -1,0 +1,149 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  /* Base */
+  --background: #10141b;
+  --foreground: #f2f4ed;
+
+  /* Surfaces */
+  --card: #191f29;
+  --card-foreground: #f2f4ed;
+  --popover: #1e2631;
+  --popover-foreground: #f2f4ed;
+
+  /* Brand */
+  --primary: #d5fd63;
+  --primary-foreground: #10141b;
+
+  /* Secondary */
+  --secondary: #1e2631;
+  --secondary-foreground: #f2f4ed;
+
+  /* Muted */
+  --muted: #191f29;
+  --muted-foreground: #929baa;
+
+  /* Accent */
+  --accent: #26333a;
+  --accent-foreground: #d5fd63;
+
+  /* Other */
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: #303947;
+  --input: #303947;
+  --ring: #d5fd63;
+
+  /* Charts */
+  --chart-1: #d5fd63;
+  --chart-2: #ff78a9;
+  --chart-3: #78e3de;
+  --chart-4: #929baa;
+  --chart-5: #26333a;
+
+  /* Radius */
+  --radius: 0.625rem;
+
+  /* Sidebar */
+  --sidebar: #191f29;
+  --sidebar-foreground: #f2f4ed;
+  --sidebar-primary: #d5fd63;
+  --sidebar-primary-foreground: #10141b;
+  --sidebar-accent: #1e2631;
+  --sidebar-accent-foreground: #f2f4ed;
+  --sidebar-border: #303947;
+  --sidebar-ring: #d5fd63;
+
+  /* Brand colors */
+  --lime: #d5fd63;
+  --pink: #ff78a9;
+  --cyan: #78e3de;
+
+  /* Fonts */
+  --font-mono: 'DM Mono', monospace;
+  --font-sans: 'Space Grotesk', sans-serif;
+}
+
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-lime: var(--lime);
+  --color-pink: var(--pink);
+  --color-cyan: var(--cyan);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+
+body {
+  background: radial-gradient(ellipse at 79% 11%, #26333a 0, transparent 28%), var(--background);
+  color: var(--foreground);
+  font-family: var(--sans);
+  min-height: 100vh;
+  margin: 0
+}
+
+@layer components {
+  .mono-label {
+    @apply font-mono text-[0.66rem] tracking-[0.08em];
+  }
+  .spark {
+    @apply text-primary absolute not-italic
+  }
+}
+
+@keyframes drift {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
