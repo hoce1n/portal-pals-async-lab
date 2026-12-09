@@ -64,7 +64,6 @@
   --font-sans: 'Space Grotesk', sans-serif;
 }
 
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -123,13 +122,14 @@
   --breakpoint-sm: 32.5rem;
 }
 
-
 body {
-  background: radial-gradient(ellipse at 79% 11%, #26333a 0, transparent 28%), var(--background);
+  background:
+    radial-gradient(ellipse at 79% 11%, #26333a 0, transparent 28%),
+    var(--background);
   color: var(--foreground);
   font-family: var(--sans);
   min-height: 100vh;
-  margin: 0
+  margin: 0;
 }
 
 @layer components {
@@ -137,12 +137,13 @@ body {
     @apply font-mono text-[0.66rem] tracking-[0.08em];
   }
   .spark {
-    @apply text-primary absolute not-italic
+    @apply text-primary absolute not-italic;
   }
 }
 
 @keyframes drift {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0);
   }
   50% {
