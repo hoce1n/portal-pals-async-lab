@@ -11,6 +11,7 @@ const resultSummary = document.querySelector("#result-summary");
 const dialog = document.querySelector("#character-dialog");
 const dialogContent = document.querySelector("#dialog-content");
 
+const API_TIMEOUT_MS = 15000;
 let nextPageUrl = null;
 let currentController = null;
 
@@ -84,7 +85,11 @@ async function loadCharacters(url, { append = false } = {}) {
   }
 
   try {
-    const response = await fetch(url, { signal: controller.signal });
+    const requestSignal = AbortSignal.any([
+      controller.signal,
+      AbortSignal.timeout(API_TIMEOUT_MS),
+    ]);
+    const response = await fetch(url, { signal: requestSignal });
     if (!response.ok) {
       if (response.status === 404) {
         showEmptyState(
@@ -109,9 +114,13 @@ async function loadCharacters(url, { append = false } = {}) {
     resultSummary.textContent = `${data.info.count} matches across the multiverse`;
     loadMoreButton.hidden = !nextPageUrl;
   } catch (error) {
-    if (error.name === "AbortError") return;
-    if (!append) showError(error.message);
-    else resultSummary.textContent = error.message;
+    if (controller.signal.aborted) return;
+    const message =
+      error.name === "TimeoutError"
+        ? "The API took too long to respond. Check your connection and try again."
+        : error.message || "Could not reach the API. Check your connection and try again.";
+    if (!append) showError(message);
+    else resultSummary.textContent = message;
   } finally {
     if (currentController === controller) {
       finishLoading();
