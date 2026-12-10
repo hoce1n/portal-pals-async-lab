@@ -1,3 +1,4 @@
+import { renderControls } from "./controls";
 import { renderHero } from "./hero";
 
 export function renderMain() {
@@ -5,6 +6,6 @@ export function renderMain() {
   shell.className =
     "max-w-285 mx-auto pt-15 max-sm:pt-8.5 max-md:pt-10.75 px-7 max-sm:px-3.5 max-md:px-5 max-md:pb-5.5 max-sm:pb-5 pb-6.5";
 
-  shell.append(renderHero());
+  shell.append(renderHero(), renderControls());
   return shell;
 }

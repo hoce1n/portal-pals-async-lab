@@ -139,6 +139,10 @@ body {
   .spark {
     @apply text-primary absolute not-italic;
   }
+
+  .chip {
+    @apply text-[#c4ccd5] text-[.68rem] cursor-pointer bg-[#252d38] border border-[#343e4b] rounded-[30px] py-1.25 px-2.5
+  }
 }
 
 @keyframes drift {
