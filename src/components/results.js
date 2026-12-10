@@ -1,10 +1,10 @@
 export function renderResults() {
     const results = document.createElement("section")
-    results.className = "pt-11.75"
+    results.className = "pt-11.75 max-sm:pt-9"
     results.setAttribute("aria-labelledby", "result-title")
 
     const heading = document.createElement("div")
-    heading.className = "flex items-end justify-between mb-4.75"
+    heading.className = "flex items-end justify-between mb-4.75 max-sm:block"
     const wrapper = document.createElement("div")
     const eyebrow = document.createElement("p")
     eyebrow.className = "mono-label mb-1.75 text-[0.59rem] text-muted-foreground"
@@ -19,7 +19,7 @@ export function renderResults() {
     wrapper.append(eyebrow, resultsTitle)
 
     const resultSummery = document.createElement("p")
-    resultSummery.className = "mono-label text-muted-foreground tracking-normal mb-1 text-[0.61rem]"
+    resultSummery.className = "mono-label text-muted-foreground tracking-normal mb-1 text-[0.61rem] max-sm:mt-2"
     resultSummery.ariaLive = "polite"
     resultSummery.textContent = "826 matches across the multiverse"
 

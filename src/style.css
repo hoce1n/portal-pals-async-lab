@@ -141,7 +141,10 @@ body {
   }
 
   .chip {
-    @apply text-[#c4ccd5] text-[.68rem] cursor-pointer bg-[#252d38] border border-[#343e4b] rounded-[30px] py-1.25 px-2.5
+    @apply text-[#c4ccd5] text-[.68rem] cursor-pointer bg-[#252d38] border border-[#343e4b] rounded-[30px] py-1.25 px-2.5 max-sm:text-[0.63rem] max-sm:py-1.25 max-sm:px-2
+  }
+  .chip:hover {
+    @apply border border-primary text-primary
   }
 }
 

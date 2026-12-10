@@ -1,13 +1,13 @@
 export function renderControls() {
     const controls = document.createElement("section")
     controls.setAttribute("aria-lebel", "Character search")
-    controls.className = "mt-0.25 border border-border bg-[#191f29d9] rounded-xl p-3.75"
+    controls.className = "mt-0.25 border border-border bg-[#191f29d9] rounded-xl p-3.75 max-sm:2.5"
 
     const searchForm = document.createElement("form")
-    searchForm.className = "flex items-center gap-3"
+    searchForm.className = "flex items-center gap-3 max-md:gap-2 max-sm:grid max-sm:grid-cols-[1fr_auto]"
 
     const searchBox = document.createElement("label")
-    searchBox.className = "flex items-center min-w-25 h-12 bg-[#10151c] border border-[#37414d] rounded-md flex-1 gap-2.5 px-3.25"
+    searchBox.className = "flex items-center min-w-25 h-12 bg-[#10151c] border border-[#37414d] rounded-md flex-1 gap-2.5 px-3.25 max-sm:col-[1/-1]"
     const searchIcon = document.createElement("span")
     searchIcon.className = "text-primary text-2xl leading-none"
     searchIcon.textContent = "⌕"
@@ -26,12 +26,12 @@ export function renderControls() {
     searchBox.append(searchIcon, searchInput, kbd)
 
     const filterLabel = document.createElement("label")
-    filterLabel.className = "mono-label text-muted-foreground ml-1.5"
+    filterLabel.className = "mono-label text-muted-foreground ml-1.5 max-md:hidden"
     filterLabel.textContent = "STATUS"
     filterLabel.htmlFor = "status-filter"
 
     const statusFilter = document.createElement("select")
-    statusFilter.className = "text-[#dde1e5] h-10.75 font-sans bg-[#10151c] border border-[#37414d] rounded-md pr-7.5 pl-2.5 text-[.77rem]"
+    statusFilter.className = "text-[#dde1e5] h-10.75 font-sans bg-[#10151c] border border-[#37414d] rounded-md pr-7.5 pl-2.5 text-[.77rem] max-md:max-w-30 max-sm:max-w-none"
     statusFilter.id = "status-filter"
     statusFilter.name = "status";
 
@@ -43,7 +43,7 @@ export function renderControls() {
     })
 
     const searchButton = document.createElement("button")
-    searchButton.className = "bg-primary text-background h-10.75 font-semibold text-[.82rem] font-sans rounded-md px-5"
+    searchButton.className = "bg-primary text-background h-10.75 font-semibold text-[.82rem] font-sans rounded-md px-5 px-3.25 max-sm:w-full"
     searchButton.type = "submit"
     searchButton.textContent = " Search "
     const arrow = document.createElement("span")
@@ -54,9 +54,9 @@ export function renderControls() {
     searchForm.append(searchBox, filterLabel, statusFilter, searchButton)
 
     const quickRow = document.createElement("div")
-    quickRow.className = "flex items-end h-10.5 gap-2"
+    quickRow.className = "flex items-end h-10.5 gap-2 max-md:gap-1.5 max-sm:h-auto max-sm:flex-wrap max-sm:items-center max-sm:pt-3"
     const span = document.createElement("span")
-    span.className = "mono-label text-[.58rem] text-[#87919f] mr-1.5 my-1.75 ml-0.5"
+    span.className = "mono-label text-[.58rem] text-[#87919f] mr-1.5 my-1.75 ml-0.5 max-md:hidden max-sm:block max-sm:m-0 max-sm:mr-0.5"
     span.textContent = "JUMP QUICK";
 
     const wrapper = document.createElement("div");
@@ -69,7 +69,7 @@ export function renderControls() {
         wrapper.append(button)
     })
     const randomButton = document.createElement("button")
-    randomButton.className = "chip text-primary ml-auto border border-[#576343]"
+    randomButton.className = "chip text-primary ml-auto max-sm:ml-0 border border-[#576343]"
     randomButton.type = "button"
     randomButton.textContent = " ↻ Surprise me "
 
