@@ -18,7 +18,7 @@ export function renderHeader() {
   const brand = document.createElement("a");
   brand.className =
     "flex items-center gap-3.5 max-sm:gap-2 text-[13px] max-sm:text-[0.72rem] font-bold tracking-[.13em]";
-  brand.setAttribute("aira-label", "Portal Pals home");
+  brand.setAttribute("aria-label", "Portal Pals home");
   brand.href = "#";
   brand.append(brandMark, NAME, brandNote);
 

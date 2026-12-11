@@ -5,7 +5,7 @@ export function renderDialog() {
     characterDialog.setAttribute("aria-labelledby", "dialog-name")
 
     const closeDialog = document.createElement("button")
-    closeDialog.className = "text-forground cursor-pointer z-2 text-[1.8rem] absolute top-2.5 right-3.5"
+    closeDialog.className = "text-foreground cursor-pointer z-2 text-[1.8rem] absolute top-2.5 right-3.5"
     closeDialog.type = "button"
     closeDialog.ariaLabel = "Close character details"
     closeDialog.textContent = "×"

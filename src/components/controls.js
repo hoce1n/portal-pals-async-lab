@@ -1,7 +1,7 @@
 export function renderControls() {
     const controls = document.createElement("section")
-    controls.setAttribute("aria-lebel", "Character search")
-    controls.className = "mt-0.25 border border-border bg-[#191f29d9] rounded-xl p-3.75 max-sm:2.5"
+    controls.setAttribute("aria-label", "Character search")
+    controls.className = "mt-0.25 border border-border bg-[#191f29d9] rounded-xl p-3.75 max-sm:p-2.5"
 
     const searchForm = document.createElement("form")
     searchForm.className = "flex items-center gap-3 max-md:gap-2 max-sm:grid max-sm:grid-cols-[1fr_auto]"
@@ -17,7 +17,7 @@ export function renderControls() {
     searchInput.className = "flex-1 outline-0 text-[.85rem]"
     searchInput.name = "name"
     searchInput.type = "search"
-    searchInput.autocomplete = false
+    searchInput.autocomplete = "off"
     searchInput.placeholder = "Try “Rick”, “Summer”, “Birdperson”…"
 
     const kbd = document.createElement("kbd")

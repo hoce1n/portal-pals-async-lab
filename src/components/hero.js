@@ -2,7 +2,7 @@ export function renderHero() {
   const hero = document.createElement("section");
   hero.className =
     "relative flex justify-between items-start min-h-63.5 max-sm:h-56 max-md:h-61.25 overflow-hidden";
-  hero.setAttribute("aria-lebelledby", "page-title");
+  hero.setAttribute("aria-labelledby", "page-title");
   const heroCopy = document.createElement("div");
   heroCopy.className = "max-md:relative max-md:z-1";
 
