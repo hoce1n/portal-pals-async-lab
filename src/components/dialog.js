@@ -1,6 +1,6 @@
 export function renderDialog() {
     const characterDialog = document.createElement("dialog")
-    characterDialog.open = true
+    
     characterDialog.className = "w-full max-w-[min(760px,100%-30px)] bg-card text-foreground border border-border p-6.5 shadow-[0_20px_100px_rgba(0,0,0,0.8)] rounded-md fixed inset-0 m-auto backdrop:bg-[#080b10]/80 backdrop:backdrop-blur-sm backdrop:fixed backdrop:inset-0 z-50 max-sm:py-5 max-sm:px-4"
     characterDialog.setAttribute("aria-labelledby", "dialog-name")
 

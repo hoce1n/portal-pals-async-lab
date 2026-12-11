@@ -35,6 +35,12 @@ export function renderControls() {
     statusFilter.id = "status-filter"
     statusFilter.name = "status";
 
+    const any = document.createElement("option")
+    any.value = null
+    any.textContent = "Any status"
+    statusFilter.append(any);
+
+
     ["alive", "dead", "unknown"].forEach(element => {
         const option = document.createElement("option")
         option.value = element
