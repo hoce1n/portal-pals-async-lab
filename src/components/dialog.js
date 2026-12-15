@@ -1,7 +1,3 @@
-import { fetchEpisodes } from "../api.js"
-
-const MAX_EPISODES_SHOWN = 8
-
 export function renderDialog() {
     const characterDialog = document.createElement("dialog")
     characterDialog.open = true
@@ -14,7 +10,7 @@ export function renderDialog() {
     closeDialog.ariaLabel = "Close character details"
     closeDialog.textContent = "×"
     closeDialog.addEventListener("click", () => {
-        characterDialog.close()
+        characterDialog.open = !characterDialog.open
     })
 
     const dialogContent = document.createElement("div")
@@ -30,7 +26,6 @@ export function renderDialog() {
     eyebrow.className = "mono-label text-muted-foreground mb-3.5"
     eyebrow.textContent = "MULTIVERSE PROFILE"
     const dialogName = document.createElement("h2")
-    dialogName.id = "dialog-name"
     dialogName.className = "tracking-[-0.05em] text-[1.8rem] max-sm:text-[1.2rem] font-bold mb-1.5"
     dialogName.textContent = "Rick Sanchez"
     const dialogDescription = document.createElement("p")
@@ -38,18 +33,15 @@ export function renderDialog() {
     dialogDescription.textContent = "Alive Human from Earth (C-137)."
     const detailList = document.createElement("div")
     detailList.className = "grid grid-cols-2 gap-3.5 max-sm:gap-2.5"
-    function createDetail(label, value) {
-        const item = document.createElement("div")
-        const small = document.createElement("small")
-        small.className = "block text-[#86919e] mb-1.25 font-mono text-[.57rem]"
-        small.textContent = label
-        const strong = document.createElement("strong")
-        strong.className = "text-[0.83rem] font-medium max-sm:text-[0.72rem]"
-        strong.textContent = value
-        item.append(small, strong)
-        return item
-    }
-
+    const detailItem = document.createElement("div")
+    const small = document.createElement("small")
+    small.className = "block text-[#86919e] mb-1.25 font-mono text-[.57rem]"
+    small.textContent = "LAST SEEN"
+    const strong = document.createElement("strong")
+    strong.className = "text-[0.83rem] font-medium max-sm:text-[0.72rem]"
+    strong.textContent = "Citadel of Ricks"
+    detailItem.append(small, strong)
+    detailList.append(detailItem);
     const episodeBox = document.createElement("section")
     episodeBox.className = "mt-4.75 max-sm:mt-3 max-sm:pt-2.5 pt-3.75 border-t border-t-border"
     const episodeFiles = document.createElement("h3")
@@ -57,6 +49,11 @@ export function renderDialog() {
     episodeFiles.textContent = "EPISODE FILES"
     const episodeList = document.createElement("div")
     episodeList.className = "text-[0.76rem] leading-[1.7] text-[#aeb7c1]"
+    episodeList.innerHTML = `
+        S01E01 — Pilot
+        <br>
+        S01E02 — Lawnmower Dog
+    `
     episodeBox.append(episodeFiles, episodeList)
 
     dialogCopy.append(eyebrow, dialogName, dialogDescription, detailList, episodeBox)
@@ -66,61 +63,5 @@ export function renderDialog() {
     dialogContent.append(dialogLayout)
 
     characterDialog.append(closeDialog, dialogContent)
-
-    let controller = null
-
-    async function loadEpisodes(character) {
-        controller?.abort()
-        controller = new AbortController()
-        episodeList.textContent = "Loading episode files..."
-        try {
-            const episodes = await fetchEpisodes(character.episode, { signal: controller.signal })
-            const lines = episodes.slice(0, MAX_EPISODES_SHOWN).map(ep => {
-                const line = document.createElement("div")
-                line.textContent = `${ep.episode} — ${ep.name}`
-                return line
-            })
-            const hidden = episodes.length - lines.length
-            if (hidden > 0) {
-                const more = document.createElement("div")
-                more.textContent = `+ ${hidden} more`
-                lines.push(more)
-            }
-            episodeList.replaceChildren(...(lines.length ? lines : ["No episode files."]))
-        } catch (err) {
-            if (err.name === "AbortError") return
-            episodeList.textContent = "Couldn't load the episode files."
-        }
-    }
-
-    // Open instantly with the data we already have; episodes arrive later.
-    function open(character) {
-        dialogImage.src = character.image
-        dialogImage.alt = character.name
-        dialogName.textContent = character.name
-        const where = character.origin.name === "unknown" ? "an unknown origin" : character.origin.name
-        dialogDescription.textContent = `${character.status} ${character.species} from ${where}.`
-        detailList.replaceChildren(
-            createDetail("LAST SEEN", character.location.name),
-            createDetail("GENDER", character.gender),
-            createDetail("ORIGIN", character.origin.name),
-            createDetail("APPEARANCES", `${character.episode.length} episodes`),
-        )
-        characterDialog.showModal()
-        loadEpisodes(character)
-    }
-
-    // A late response must not write into a closed (or different) dialog.
-    characterDialog.addEventListener("close", () => controller?.abort())
-
-    // Clicks on the ::backdrop are reported with the dialog as target,
-    // so compare the pointer position with the dialog's box instead.
-    characterDialog.addEventListener("click", event => {
-        const box = characterDialog.getBoundingClientRect()
-        const inside = event.clientX >= box.left && event.clientX <= box.right &&
-                       event.clientY >= box.top && event.clientY <= box.bottom
-        if (!inside) characterDialog.close()
-    })
-
-    return { element: characterDialog, open }
+    return characterDialog
 }

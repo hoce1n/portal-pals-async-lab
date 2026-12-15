@@ -1,4 +1,4 @@
-export function renderControls({ onSearch, onRandom }) {
+export function renderControls() {
     const controls = document.createElement("section")
     controls.setAttribute("aria-label", "Character search")
     controls.className = "mt-0.25 border border-border bg-[#191f29d9] rounded-xl p-3.75 max-sm:p-2.5"
@@ -36,7 +36,7 @@ export function renderControls({ onSearch, onRandom }) {
     statusFilter.name = "status";
 
     const any = document.createElement("option")
-    any.value = ""
+    any.value = null
     any.textContent = "Any status"
     statusFilter.append(any);
 
@@ -81,22 +81,5 @@ export function renderControls({ onSearch, onRandom }) {
 
     quickRow.append(span, wrapper, randomButton)
     controls.append(searchForm, quickRow)
-
-    const search = () => onSearch({ name: searchInput.value, status: statusFilter.value })
-
-    searchForm.addEventListener("submit", event => {
-        event.preventDefault()
-        search()
-    })
-    statusFilter.addEventListener("change", search)
-
-    wrapper.addEventListener("click", event => {
-        const chip = event.target.closest("[data-query]")
-        if (!chip) return
-        searchInput.value = chip.dataset.query
-        search()
-    })
-
-    randomButton.addEventListener("click", onRandom)
     return controls
 }
