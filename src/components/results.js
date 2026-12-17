@@ -1,4 +1,3 @@
-// Full class strings (not built dynamically) so Tailwind can detect them.
 const STATUS_DOT = {
     Alive: "bg-primary",
     Dead: "bg-destructive",

@@ -93,7 +93,6 @@ export function renderDialog() {
         }
     }
 
-    // Open instantly with the data we already have; episodes arrive later.
     function open(character) {
         dialogImage.src = character.image
         dialogImage.alt = character.name
@@ -110,11 +109,8 @@ export function renderDialog() {
         loadEpisodes(character)
     }
 
-    // A late response must not write into a closed (or different) dialog.
     characterDialog.addEventListener("close", () => controller?.abort())
 
-    // Clicks on the ::backdrop are reported with the dialog as target,
-    // so compare the pointer position with the dialog's box instead.
     characterDialog.addEventListener("click", event => {
         const box = characterDialog.getBoundingClientRect()
         const inside = event.clientX >= box.left && event.clientX <= box.right &&
