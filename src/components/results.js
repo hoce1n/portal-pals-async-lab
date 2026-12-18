@@ -35,7 +35,6 @@ function createCard(character, onSelect) {
     cardSpecies.className = "text-muted-foreground mb-3 text-[.72rem] max-sm:text-[0.65rem]"
     cardSpecies.textContent = character.species
 
-    // textContent, not innerHTML: API data must never be parsed as HTML.
     const cardMeta = document.createElement("div")
     cardMeta.className = "text-[#85909c] font-mono text-[.57rem] uppercase tracking-[.04em] border-t-border border-t flex justify-between gap-1.75 pt-2.25 max-sm:text-[0.5rem]"
     const gender = document.createElement("span")
@@ -127,5 +126,10 @@ export function renderResults({ onSelect, onLoadMore }) {
         if (!append && characters.length === 0) setMessage("No characters found in any dimension. Try another search.")
     }
 
-    return { element: results, setLoading, setMessage, setCharacters }
+    return { 
+        element: results, 
+        setLoading, 
+        setMessage, 
+        setCharacters 
+    }
 }

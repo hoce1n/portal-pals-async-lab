@@ -118,5 +118,8 @@ export function renderDialog() {
         if (!inside) characterDialog.close()
     })
 
-    return { element: characterDialog, open }
+    return { 
+        element: characterDialog, 
+        open 
+    }
 }

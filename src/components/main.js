@@ -14,8 +14,15 @@ export function renderMain({ openDialog }) {
   let totalCount = 826;
   let controller = null;
 
-  const results = renderResults({ onSelect: openDialog, onLoadMore: loadMore });
-  const controls = renderControls({ onSearch: search, onRandom: surprise });
+  const results = renderResults({ 
+    onSelect: openDialog, 
+    onLoadMore: loadMore 
+  });
+
+  const controls = renderControls({ 
+    onSearch: search, 
+    onRandom: surprise 
+  });
 
   function newSignal() {
     controller?.abort();
@@ -29,15 +36,22 @@ export function renderMain({ openDialog }) {
     const signal = newSignal();
     results.setLoading(true);
     try {
-      const data = await fetchCharacters({ ...query, page }, { signal });
+      const data = await fetchCharacters({ 
+        ...query, page }, 
+        { signal }
+      );
+
       results.setLoading(false);
       results.setCharacters(data.results, {
         total: data.info.count,
         hasMore: Boolean(data.info.next),
       });
-      if (!query.name && !query.status) totalCount = data.info.count;
+      if (!query.name && !query.status) {
+        totalCount = data.info.count;
+      }
     } catch (err) {
       if (err.name === "AbortError") return;
+
       results.setLoading(false);
       results.setMessage("The portal collapsed. Check your connection and try again.");
     }
@@ -45,11 +59,19 @@ export function renderMain({ openDialog }) {
 
   async function loadMore() {
     const signal = newSignal();
+
     results.setLoading(true, "Pulling more characters through...");
+
     try {
-      const data = await fetchCharacters({ ...query, page: page + 1 }, { signal });
+      const data = await fetchCharacters(
+        { ...query, page: page + 1 }, 
+        { signal }
+      );
+
       page += 1;
+
       results.setLoading(false);
+
       results.setCharacters(data.results, {
         total: data.info.count,
         hasMore: Boolean(data.info.next),
@@ -57,6 +79,7 @@ export function renderMain({ openDialog }) {
       });
     } catch (err) {
       if (err.name === "AbortError") return;
+
       results.setLoading(false);
       results.setMessage("Couldn't load more characters. Try again.");
     }
@@ -77,7 +100,12 @@ export function renderMain({ openDialog }) {
     }
   }
 
-  shell.append(renderHero(), controls, results.element, renderFooter());
+  shell.append(
+    renderHero(), 
+    controls, 
+    results.element, 
+    renderFooter()
+  );
 
   search(query);
   return shell;
